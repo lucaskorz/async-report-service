@@ -1,0 +1,28 @@
+{
+  "name": "live039",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.29.2",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1039.0",
+    "@aws-sdk/client-s3": "^3.1041.0",
+    "@aws-sdk/client-sqs": "^3.1039.0",
+    "@aws-sdk/s3-request-presigner": "^3.1041.0",
+    "@faker-js/faker": "^10.4.0",
+    "@types/aws-lambda": "^8.10.161",
+    "@types/node": "^25.6.0",
+    "resend": "^6.12.2"
+  },
+  "devDependencies": {
+    "@smithy/types": "^4.14.1",
+    "typescript": "^6.0.3"
+  }
+}

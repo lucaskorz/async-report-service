@@ -1,0 +1,22 @@
+import { SendMessageCommand } from '@aws-sdk/client-sqs';
+import { response } from '../../utils/response.js';
+import { env } from '../../config/env.js';
+import type { APIGatewayProxyEventV2 } from 'aws-lambda';
+import { sqsClient } from '../../clients/sqsClient.js';
+
+export async function handler(event: APIGatewayProxyEventV2) {
+  const { userId, filters } = JSON.parse(event.body ?? '{}');
+
+  const command = new SendMessageCommand({
+    QueueUrl: env.GENERATE_REPORT_QUEUE_URL,
+    MessageBody: JSON.stringify({
+      userId, filters
+    })
+  })
+
+  await sqsClient.send(command);
+
+  return response(201, {
+    message: 'The report is being generated. You\'ll receive an email when it is ready.'
+  });
+}

@@ -1,0 +1,21 @@
+Resources:
+  GenerateReportQueue:
+    Type: AWS::SQS::Queue
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Retain
+    Properties:
+      QueueName: GenerateReportQueue
+      ReceiveMessageWaitTimeSeconds: 20
+      VisibilityTimeout: 180
+      MessageRetentionPeriod: 345600
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt GenerateReportDLQ.Arn
+        maxReceiveCount: 2
+
+  GenerateReportDLQ:
+    Type: AWS::SQS::Queue
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      QueueName: GenerateReportDLQ
+      MessageRetentionPeriod: 1209600
